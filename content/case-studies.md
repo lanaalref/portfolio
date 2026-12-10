@@ -35,6 +35,69 @@ I lead reporting projects end to end for underwriting and claims teams, from the
 Built a data-quality dashboard tracking how complete and accurate a health-sector client's submitted documents were.
 
 
+## Committee Rehearsal Tool
+
+**Upload a document, state the decision, and watch an AI committee vote and raise concerns before the real meeting.**
+
+Know what the room will say before you walk in.
+
+![Setup: the document and the decision the committee will vote on](images/committee-setup.png)
+
+### The problem
+
+At work I write and review requirements documents. Decisions about them get made in meetings, and each team reads the same document differently. People often walk in without knowing what the objections will be.
+
+### How it works
+
+- **Pick the committee:** an agent chooses members that fit the document's field, like a product manager, an engineer and a compliance officer for a payments project.
+- **Everyone reads at once:** each member reads the document in parallel and gives a vote, their concerns and the conditions for their support.
+- **Debate:** two members on opposite sides argue it out.
+- **Decision:** a chair announces the likely outcome.
+
+![The board picked for a payments document, with each member's role and stake](images/committee-board.png)
+
+It plays back as an animated meeting with voices. As each member speaks, the sentence they're reacting to is highlighted in the document. You can pause, go back and revisit what anyone said.
+
+![The integration engineer objects, and the sentence she's reacting to is highlighted](images/committee-meeting.png)
+
+![The product manager casts the first vote](images/committee-vote.png)
+
+At the end you get the likely outcome and a short list of what to fix before the real meeting, each with an owner and the members who raised it.
+
+![Likely outcome: defer, with one conditional yes and four no votes](images/committee-summary.png)
+
+![What to fix before the meeting, with an owner for each item](images/committee-fixes.png)
+
+### What I tested and what changed
+
+I wrote four realistic business documents and planted issues in each one, then kept an answer key so I could score what the tool found.
+
+The result surprised me: a single AI reviewer caught as many issues as the full multi-agent board, at about a third of the cost.
+
+So I changed what the tool is for. Instead of hunting for errors, it shows how a room is likely to vote and why. That's where several perspectives add real value: one reviewer can find a gap, but it can't tell you that compliance and engineering will object for different reasons.
+
+### Making it trustworthy and affordable
+
+- **Every concern quotes the document.** Each one must quote the exact sentence it refers to, and code checks that the quote is really there.
+- **Votes must match the reasoning.** An AI check catches a member who votes yes while listing reasons to say no.
+- **Lower cost.** Prompt caching cut the cost of a run by about 40%.
+
+### Design
+
+The look is editorial, like a marked-up document: serif type, highlighted sentences and stamped votes. Each member is a drawn character with a natural voice, and a side panel lets you open any member to see their vote, what they said and the sentences they flagged.
+
+![Revisiting what a member said: their vote, their words and the sentences they flagged](images/committee-panel.png)
+
+### What's next
+
+- Let anyone upload their own document using their own API key.
+
+### Links
+
+- Live demo: [brd-review-board.vercel.app](https://brd-review-board.vercel.app)
+
+Built with Python, the Claude API, multi-agent orchestration, React, TypeScript and Vercel.
+
 ## Credential Rot
 
 **An AI study app that turns course material into quizzes and job-specific practice tasks, then brings them back on a schedule so the learning sticks.**
